@@ -4,10 +4,13 @@
 
 require "BUVP_Tab"
 
--- MainOptions runs getText on every name and tooltip, so these are keys, not text.
+-- Keybind names are passed translated. MainOptions shows getText(name) as the row label,
+-- but keyPressHandler finds the row by comparing that label to the raw name, so a bare key
+-- never matches and the bind can't be changed. getText on translated text returns it as is.
+-- The title and tooltips stay keys.
 -- K is Viewpoint's Build key, so the toggle ships unbound.
 local BUVP_options = PZAPI.ModOptions:create("BundleUpVPUI", "IGUI_BUVP_Title")
-BUVP.toggleKey = BUVP_options:addKeyBind("togglePanel", "IGUI_BUUI_ToggleKey",
+BUVP.toggleKey = BUVP_options:addKeyBind("togglePanel", getText("IGUI_BUUI_ToggleKey"),
     Keyboard.KEY_NONE, "IGUI_BUUI_ToggleKeyTooltip")
 
 local BUVP_BATCH = {
@@ -17,7 +20,7 @@ local BUVP_BATCH = {
 }
 
 for _, batch in ipairs(BUVP_BATCH) do
-    batch.option = BUVP_options:addKeyBind(batch.id, BUUI.LABELS[batch.mode].all, Keyboard.KEY_NONE,
+    batch.option = BUVP_options:addKeyBind(batch.id, getText(BUUI.LABELS[batch.mode].all), Keyboard.KEY_NONE,
         "IGUI_BUUI_BatchKeyTooltip")
 end
 
